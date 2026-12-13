@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projects | Syed's Devfolio</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav id="navbar">
+        <div class="nav-content">
+            <a href="index.html" class="logo">Syed G <span>Mohammed</span></a>
+            <ul class="nav-links">
+                <li><a href="index.html#about">About</a></li>
+                <li><a href="index.html#experience">Experience</a></li>
+                <li><a href="index.html#services">Services</a></li>
+                <li><a href="projects.html" class="active">Projects</a></li>
+                <li><a href="index.html#contact">Contact</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <header class="page-header">
+        <div class="page-header-content fade-in appear">
+            <h1>All <span class="highlight">Projects</span></h1>
+            <p>A complete archive of my AI platforms, full-stack web apps, algorithmic engines, and coursework builds.</p>
+            <div class="filter-bar">
+                <button class="filter-btn active" data-filter="all">All (9)</button>
+                <button class="filter-btn" data-filter="ai">AI &amp; ML</button>
+                <button class="filter-btn" data-filter="fullstack">Full-Stack &amp; Web</button>
+                <button class="filter-btn" data-filter="systems">Systems &amp; Algorithms</button>
+            </div>
+        </div>
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+    </header>
+
+    <!-- All Projects Grid -->
+    <section class="section dark-bg">
+        <div class="section-container">
+            <div class="projects-grid">
+                <!-- 1. ShieldAI -->
+                <div class="project-card glass fade-in appear" data-category="ai fullstack">
+                    <div class="project-content">
+                        <span class="project-badge">Guidewire DevTrails 2026 — Round 2</span>
+                        <h3>ShieldAI</h3>
+                        <p class="project-tech">Python | FastAPI | JavaScript | TiDB Cloud (MySQL) | Telegram</p>
+                        <p>Multi-service parametric protection platform for delivery riders combining an async FastAPI backend (Render), static frontend (Vercel), serverless TiDB Cloud, and Telegram/OpenWeatherMap integrations.</p>
+                        <div class="project-highlights">
+                            Sub-2s AI response latency, concurrent non-blocking webhooks, automated APScheduler payouts across 3 rain tiers (INR 150/250/400), and structured exception logging.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2. KnapSolve -->
+                <div class="project-card glass fade-in appear" data-category="systems fullstack">
+                    <div class="project-content">
+                        <span class="project-badge">C IPC &amp; Algorithmic Optimization</span>
+                        <h3>KnapSolve</h3>
+                        <p class="project-tech">C | Node.js | Express | HTML/CSS/JavaScript</p>
+                        <p>Cross-language inventory optimization engine connecting a native C dynamic-programming service to a Node.js/Express API via asynchronous inter-process communication.</p>
+                        <div class="project-highlights">
+                            0/1 Knapsack at O(nW) complexity with full backtracking, 5-factor Dynamic Value ranking formula, and a hand-coded dashboard with efficiency metrics.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3. Roomify -->
+                <div class="project-card glass fade-in appear" data-category="ai fullstack">
+                    <div class="project-content">
+                        <span class="project-badge">Generative AI SaaS</span>
+                        <h3>Roomify</h3>
+                        <p class="project-tech">React | TypeScript | Vite | Tailwind CSS | Puter.js</p>
+                        <p>Serverless AI application converting 2D floor plans into photorealistic 3D renders through a Vite/TypeScript generative AI pipeline without dedicated backend infrastructure.</p>
+                        <div class="project-highlights">
+                            Persistent key-value project storage via Puter.js across user sessions and an interactive React before/after comparison slider.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 4. HireSignal -->
+                <div class="project-card glass fade-in appear" data-category="ai fullstack">
+                    <div class="project-content">
+                        <span class="project-badge">Local LLM Intelligence</span>
+                        <h3>HireSignal</h3>
+                        <p class="project-tech">React | Express.js | Ollama | JavaScript</p>
+                        <p>LLM-powered recruitment workflow tool running local Ollama inference to analyze recruiter messages and job posts, extract skills, score opportunities, and draft emails.</p>
+                        <div class="project-highlights">
+                            Multi-stage JSON sanitization and fallback recovery pipelines to reliably parse malformed local model outputs.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 5. SeaSentinel -->
+                <div class="project-card glass fade-in appear" data-category="ai">
+                    <div class="project-content">
+                        <span class="project-badge">Big Data Essentials Mini-Project</span>
+                        <h3>SeaSentinel</h3>
+                        <p class="project-tech">Python | TensorFlow | Scikit-learn | XGBoost</p>
+                        <p>Fishing-activity classification models trained on AIS trajectory sequences using a STAG-Net (BiLSTM with temporal attention) and sequence-level XGBoost hybrid architecture.</p>
+                        <div class="project-highlights">
+                            Outperformed six baseline classifiers, reaching 92.58% accuracy, 97.62% recall, and 97.97% ROC-AUC on the held-out test set.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 6. Smart Parking System -->
+                <div class="project-card glass fade-in appear" data-category="systems">
+                    <div class="project-content">
+                        <span class="project-badge">Desktop Systems</span>
+                        <h3>Smart Parking System</h3>
+                        <p class="project-tech">Java | Java Swing | SQLite</p>
+                        <p>Java desktop application automating parking space management with real-time slot tracking (available, occupied, reserved) and SQLite persistence.</p>
+                        <div class="project-highlights">
+                            Unique ticket ID rental management alongside dedicated EV-compatible parking slot monitoring.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 7. 2D Pixel RPG -->
+                <div class="project-card glass fade-in appear" data-category="systems">
+                    <div class="project-content">
+                        <span class="project-badge">HeisenHack 2025</span>
+                        <h3>2D Pixel RPG</h3>
+                        <p class="project-tech">Python | Pygame</p>
+                        <p>Collaborative 2D pixel-based RPG built at HeisenHack 2025 simulating student life across the SRM campus.</p>
+                        <div class="project-highlights">
+                            Implemented core gameplay mechanics, environment interactions, and player movement systems.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 8. Scheduling Algorithm Simulation -->
+                <div class="project-card glass fade-in appear" data-category="systems fullstack">
+                    <div class="project-content">
+                        <span class="project-badge">Operating Systems Project</span>
+                        <h3>Scheduling Algorithm Simulation</h3>
+                        <p class="project-tech">HTML | CSS | JavaScript</p>
+                        <p>Web-based simulation of CPU scheduling algorithms designed to visualize process execution order and scheduling behavior.</p>
+                        <div class="project-highlights">
+                            Interactive execution breakdown for comparing scheduling metrics and algorithm behavior.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 9. Web Development Mini Projects -->
+                <div class="project-card glass fade-in appear" data-category="fullstack">
+                    <div class="project-content">
+                        <span class="project-badge">Frontend Practice</span>
+                        <h3>Web Development Mini Projects</h3>
+                        <p class="project-tech">HTML | CSS | JavaScript</p>
+                        <p>Collection of focused UI builds including a functional To-Do List web app and a responsive recreation of Visual Studio Code's download page.</p>
+                        <div class="project-highlights">
+                            Built to sharpen responsive CSS grid/flexbox layouts, state handling, and clean UI styling.
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="projects-cta fade-in">
+                <a href="index.html" class="btn secondary-btn">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+                    <span>Back to Home</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+</html>
