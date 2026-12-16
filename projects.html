@@ -34,12 +34,13 @@
     <header class="page-header">
         <div class="page-header-content fade-in appear">
             <h1>All <span class="highlight">Projects</span></h1>
-            <p>A complete archive of my AI platforms, full-stack web apps, algorithmic engines, and coursework builds.</p>
+            <p>Every project across my GitHub repositories, hackathons, and coursework builds.</p>
             <div class="filter-bar">
-                <button class="filter-btn active" data-filter="all">All (9)</button>
+                <button class="filter-btn active" data-filter="all">All (22)</button>
                 <button class="filter-btn" data-filter="ai">AI &amp; ML</button>
                 <button class="filter-btn" data-filter="fullstack">Full-Stack &amp; Web</button>
-                <button class="filter-btn" data-filter="systems">Systems &amp; Algorithms</button>
+                <button class="filter-btn" data-filter="systems">Systems &amp; Java</button>
+                <button class="filter-btn" data-filter="mini">Frontend &amp; Mini Builds</button>
             </div>
         </div>
         <div class="blob blob-1"></div>
@@ -55,114 +56,319 @@
                     <div class="project-content">
                         <span class="project-badge">Guidewire DevTrails 2026 — Round 2</span>
                         <h3>ShieldAI</h3>
-                        <p class="project-tech">Python | FastAPI | JavaScript | TiDB Cloud (MySQL) | Telegram</p>
-                        <p>Multi-service parametric protection platform for delivery riders combining an async FastAPI backend (Render), static frontend (Vercel), serverless TiDB Cloud, and Telegram/OpenWeatherMap integrations.</p>
+                        <p class="project-tech">Python | FastAPI | JavaScript | TiDB Cloud | Telegram</p>
+                        <p>Multi-service parametric protection platform for delivery riders combining an async FastAPI backend, static frontend, serverless TiDB Cloud, and Telegram/OpenWeatherMap integrations.</p>
                         <div class="project-highlights">
-                            Sub-2s AI response latency, concurrent non-blocking webhooks, automated APScheduler payouts across 3 rain tiers (INR 150/250/400), and structured exception logging.
+                            Sub-2s AI latency, concurrent webhooks, automated APScheduler payouts across 3 rain tiers (INR 150/250/400), and structured error logging.
+                        </div>
+                        <div class="project-links">
+                            <a href="https://github.com/SyedGMohammed75/ShieldAI-bot" target="_blank" class="project-link">GitHub</a>
+                            <a href="https://shield-ai-bot.vercel.app" target="_blank" class="project-link live-link">Live Demo</a>
                         </div>
                     </div>
                 </div>
 
-                <!-- 2. KnapSolve -->
-                <div class="project-card glass fade-in appear" data-category="systems fullstack">
+                <!-- 2. AccessLocal -->
+                <div class="project-card glass fade-in appear" data-category="fullstack">
                     <div class="project-content">
-                        <span class="project-badge">C IPC &amp; Algorithmic Optimization</span>
-                        <h3>KnapSolve</h3>
-                        <p class="project-tech">C | Node.js | Express | HTML/CSS/JavaScript</p>
-                        <p>Cross-language inventory optimization engine connecting a native C dynamic-programming service to a Node.js/Express API via asynchronous inter-process communication.</p>
+                        <span class="project-badge">Full-Stack &amp; Assistive Tech</span>
+                        <h3>AccessLocal</h3>
+                        <p class="project-tech">React | Vite | Tailwind CSS | Leaflet | Bun | Elysia | SQLite</p>
+                        <p>Accessibility-friendly local services directory helping users with mobility, visual, auditory, and cognitive disabilities discover, verify, and navigate accessible places.</p>
                         <div class="project-highlights">
-                            0/1 Knapsack at O(nW) complexity with full backtracking, 5-factor Dynamic Value ranking formula, and a hand-coded dashboard with efficiency metrics.
+                            Integrated Assistive Suite with TTS, hands-free voice commands, dictation, dwell auto-click, dyslexia mode, high contrast, and color-blindness filters.
+                        </div>
+                        <div class="project-links">
+                            <a href="https://github.com/SyedGMohammed75/AccessLocal" target="_blank" class="project-link">GitHub</a>
                         </div>
                     </div>
                 </div>
 
-                <!-- 3. Roomify -->
+                <!-- 3. UrbanFlow AI -->
+                <div class="project-card glass fade-in appear" data-category="ai systems">
+                    <div class="project-content">
+                        <span class="project-badge">Multi-Agent AI &amp; CSP</span>
+                        <h3>UrbanFlow AI</h3>
+                        <p class="project-tech">Python | Graph Search | Constraint Satisfaction</p>
+                        <p>Multi-agent constraint-aware smart traffic navigation system modeling urban road networks as weighted directed graphs with interactive search visualization.</p>
+                        <div class="project-highlights">
+                            Live benchmarking of A*, UCS, Greedy Best-First, BFS, and DFS alongside CSPTrafficFilter domain pruning, congestion control, and emergency preemption.
+                        </div>
+                        <div class="project-links">
+                            <a href="https://github.com/SyedGMohammed75/Urbanflow-AI" target="_blank" class="project-link">GitHub</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 4. SeaSentinel -->
+                <div class="project-card glass fade-in appear" data-category="ai">
+                    <div class="project-content">
+                        <span class="project-badge">Big Data Essentials — AI/ML</span>
+                        <h3>SeaSentinel</h3>
+                        <p class="project-tech">Python | TensorFlow | Scikit-learn | XGBoost | HTML</p>
+                        <p>Dual-branch hybrid ML system (STAG-Net BiLSTM with temporal attention + Sequence-Level XGBoost) classifying AIS fishing trajectories across four gear types.</p>
+                        <div class="project-highlights">
+                            Outperformed six baseline classifiers, reaching 92.58% accuracy, 97.62% recall, and 97.97% ROC-AUC, paired with an offline interactive dashboard.
+                        </div>
+                        <div class="project-links">
+                            <a href="https://github.com/SyedGMohammed75/SeaSentinel" target="_blank" class="project-link">GitHub</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 5. Roomify -->
                 <div class="project-card glass fade-in appear" data-category="ai fullstack">
                     <div class="project-content">
                         <span class="project-badge">Generative AI SaaS</span>
                         <h3>Roomify</h3>
-                        <p class="project-tech">React | TypeScript | Vite | Tailwind CSS | Puter.js</p>
-                        <p>Serverless AI application converting 2D floor plans into photorealistic 3D renders through a Vite/TypeScript generative AI pipeline without dedicated backend infrastructure.</p>
+                        <p class="project-tech">React 19 | React Router v7 | TypeScript | Tailwind v4 | Puter.js</p>
+                        <p>AI architectural visualization workspace converting 2D floor plans into photorealistic orthographic 3D renders via Puter.js serverless AI without dedicated backend servers.</p>
                         <div class="project-highlights">
-                            Persistent key-value project storage via Puter.js across user sessions and an interactive React before/after comparison slider.
+                            Includes interior style presets, custom architectural notes, persistent KV project storage, and an interactive before/after comparison slider.
+                        </div>
+                        <div class="project-links">
+                            <a href="https://github.com/SyedGMohammed75/Roomify" target="_blank" class="project-link">GitHub</a>
                         </div>
                     </div>
                 </div>
 
-                <!-- 4. HireSignal -->
+                <!-- 6. KnapSolve -->
+                <div class="project-card glass fade-in appear" data-category="systems fullstack">
+                    <div class="project-content">
+                        <span class="project-badge">C IPC &amp; Optimization</span>
+                        <h3>KnapSolve</h3>
+                        <p class="project-tech">C | Node.js | Express | HTML/CSS/JavaScript</p>
+                        <p>Cross-language inventory optimization engine connecting a native C dynamic-programming service to a Node.js/Express API via asynchronous IPC.</p>
+                        <div class="project-highlights">
+                            0/1 Knapsack at O(nW) complexity with full backtracking, 5-factor Dynamic Value ranking formula, and a custom dashboard with efficiency scoring.
+                        </div>
+                        <div class="project-links">
+                            <a href="https://github.com/SyedGMohammed75/KnapSolve" target="_blank" class="project-link">GitHub</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 7. ClubOps -->
+                <div class="project-card glass fade-in appear" data-category="fullstack systems">
+                    <div class="project-content">
+                        <span class="project-badge">DBMS &amp; RBAC Web App</span>
+                        <h3>ClubOps</h3>
+                        <p class="project-tech">Python | Flask | MySQL | SQLite | Bootstrap 5</p>
+                        <p>Full-stack club domain duty allocation system built for student operations, event scheduling, domain accountability, and role-based workflows.</p>
+                        <div class="project-highlights">
+                            Features a 3NF normalized schema, database triggers for immutable audit logs (DUTY_AUDIT_LOG), SQL workload analytics views, and club-scoped RBAC.
+                        </div>
+                        <div class="project-links">
+                            <a href="https://github.com/SyedGMohammed75/ClubOps" target="_blank" class="project-link">GitHub</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 8. ParkPulse -->
+                <div class="project-card glass fade-in appear" data-category="systems">
+                    <div class="project-content">
+                        <span class="project-badge">Smart Parking System</span>
+                        <h3>ParkPulse</h3>
+                        <p class="project-tech">Java | Java Swing | SQLite | Leaflet</p>
+                        <p>Multi-floor smart parking desktop application managing 168 slots across 4 floors with a live visual floor plan, vehicle ticketing, and EV charging bays.</p>
+                        <div class="project-highlights">
+                            Includes peer-to-peer hourly rental listings with an interactive Leaflet/OpenStreetMap picker, searchable database viewer, and audit history logs.
+                        </div>
+                        <div class="project-links">
+                            <a href="https://github.com/SyedGMohammed75/ParkPulse" target="_blank" class="project-link">GitHub</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 9. HireSignal -->
                 <div class="project-card glass fade-in appear" data-category="ai fullstack">
                     <div class="project-content">
                         <span class="project-badge">Local LLM Intelligence</span>
                         <h3>HireSignal</h3>
                         <p class="project-tech">React | Express.js | Ollama | JavaScript</p>
-                        <p>LLM-powered recruitment workflow tool running local Ollama inference to analyze recruiter messages and job posts, extract skills, score opportunities, and draft emails.</p>
+                        <p>Locally-hosted AI recruitment intelligence tool analyzing LinkedIn job posts and recruiter messages to score opportunities (1–5) and draft outreach emails.</p>
                         <div class="project-highlights">
-                            Multi-stage JSON sanitization and fallback recovery pipelines to reliably parse malformed local model outputs.
+                            Extracts must-have/nice-to-have skills, detects hiring signals, and uses multi-stage JSON sanitization and fallback recovery pipelines.
+                        </div>
+                        <div class="project-links">
+                            <a href="https://github.com/SyedGMohammed75/HireSignal" target="_blank" class="project-link">GitHub</a>
                         </div>
                     </div>
                 </div>
 
-                <!-- 5. SeaSentinel -->
+                <!-- 10. SmartDict -->
+                <div class="project-card glass fade-in appear" data-category="systems fullstack">
+                    <div class="project-content">
+                        <span class="project-badge">Trie &amp; Fuzzy Search</span>
+                        <h3>SmartDict</h3>
+                        <p class="project-tech">JavaScript | HTML | CSS | Datamuse &amp; Dictionary APIs</p>
+                        <p>Real-time dictionary search engine pairing live word APIs with an in-browser hierarchical Trie index and Levenshtein distance fuzzy spell-checking.</p>
+                        <div class="project-highlights">
+                            O(L) prefix lookup, interactive SVG search-path traversal visualizer, and a live performance dashboard comparing Naive scan vs. Trie search.
+                        </div>
+                        <div class="project-links">
+                            <a href="https://github.com/SyedGMohammed75/SmartDict" target="_blank" class="project-link">GitHub</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 11. Samsaari -->
                 <div class="project-card glass fade-in appear" data-category="ai">
                     <div class="project-content">
-                        <span class="project-badge">Big Data Essentials Mini-Project</span>
-                        <h3>SeaSentinel</h3>
-                        <p class="project-tech">Python | TensorFlow | Scikit-learn | XGBoost</p>
-                        <p>Fishing-activity classification models trained on AIS trajectory sequences using a STAG-Net (BiLSTM with temporal attention) and sequence-level XGBoost hybrid architecture.</p>
+                        <span class="project-badge">Agri-AI Android App (Collab)</span>
+                        <h3>Samsaari</h3>
+                        <p class="project-tech">Python | Kotlin | MobileNetV3-Large</p>
+                        <p>AI-powered decision support Android application for rice farmers combining a 10-class MobileNetV3 disease classifier with GPS, weather, and market context.</p>
                         <div class="project-highlights">
-                            Outperformed six baseline classifiers, reaching 92.58% accuracy, 97.62% recall, and 97.97% ROC-AUC on the held-out test set.
+                            Provides financial scenario comparisons ("Act Today" vs. "Wait") along with multilingual text and voice guidance.
+                        </div>
+                        <div class="project-links">
+                            <a href="https://github.com/SyedGMohammed75/Samsaari" target="_blank" class="project-link">GitHub</a>
                         </div>
                     </div>
                 </div>
 
-                <!-- 6. Smart Parking System -->
-                <div class="project-card glass fade-in appear" data-category="systems">
+                <!-- 12. CloudPulse -->
+                <div class="project-card glass fade-in appear" data-category="fullstack systems">
                     <div class="project-content">
-                        <span class="project-badge">Desktop Systems</span>
-                        <h3>Smart Parking System</h3>
-                        <p class="project-tech">Java | Java Swing | SQLite</p>
-                        <p>Java desktop application automating parking space management with real-time slot tracking (available, occupied, reserved) and SQLite persistence.</p>
+                        <span class="project-badge">Real-Time Monitoring (Collab)</span>
+                        <h3>CloudPulse</h3>
+                        <p class="project-tech">React | TypeScript | Node.js | Socket.io | Supabase</p>
+                        <p>Real-time cloud monitoring dashboard tracking service health, uptime, and latency across APIs via WebSockets with live Recharts visualizations.</p>
                         <div class="project-highlights">
-                            Unique ticket ID rental management alongside dedicated EV-compatible parking slot monitoring.
+                            Supports Operational / Degraded / Down status tracking, dynamic service management, and live activity logs.
+                        </div>
+                        <div class="project-links">
+                            <a href="https://github.com/SyedGMohammed75/cloudpulse" target="_blank" class="project-link">GitHub</a>
                         </div>
                     </div>
                 </div>
 
-                <!-- 7. 2D Pixel RPG -->
+                <!-- 13. AI-AppGen -->
+                <div class="project-card glass fade-in appear" data-category="ai fullstack">
+                    <div class="project-content">
+                        <span class="project-badge">Dynamic UI Generator</span>
+                        <h3>AI-AppGen</h3>
+                        <p class="project-tech">React | TypeScript | Vite | Tailwind CSS</p>
+                        <p>Internship AI app generator featuring a modular component registry and dynamic runtime renderer with error boundaries across data, form, and layout blocks.</p>
+                        <div class="project-links">
+                            <a href="https://github.com/SyedGMohammed75/AI-AppGen" target="_blank" class="project-link">GitHub</a>
+                            <a href="https://aisignalappgen.vercel.app" target="_blank" class="project-link live-link">Live Demo</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 14. ElementumPage -->
+                <div class="project-card glass fade-in appear" data-category="fullstack">
+                    <div class="project-content">
+                        <span class="project-badge">Interactive Web UI</span>
+                        <h3>ElementumPage</h3>
+                        <p class="project-tech">React 19 | Vite | Framer Motion | Lucide React</p>
+                        <p>Responsive web application built during internship using React 19, Framer Motion animations, and Lucide icons, deployed on Vercel.</p>
+                        <div class="project-links">
+                            <a href="https://github.com/SyedGMohammed75/ElementumPage" target="_blank" class="project-link">GitHub</a>
+                            <a href="https://elementum-psi-coral.vercel.app" target="_blank" class="project-link live-link">Live Demo</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 15. Devfolio -->
+                <div class="project-card glass fade-in appear" data-category="fullstack">
+                    <div class="project-content">
+                        <span class="project-badge">Personal Portfolio</span>
+                        <h3>Devfolio</h3>
+                        <p class="project-tech">HTML | CSS | JavaScript | Vercel</p>
+                        <p>Personal developer portfolio showcasing featured projects, full repository archive with category filtering, technical skills, and experience.</p>
+                        <div class="project-links">
+                            <a href="https://github.com/SyedGMohammed75/Devfolio" target="_blank" class="project-link">GitHub</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 16. 2D Pixel RPG -->
                 <div class="project-card glass fade-in appear" data-category="systems">
                     <div class="project-content">
                         <span class="project-badge">HeisenHack 2025</span>
                         <h3>2D Pixel RPG</h3>
                         <p class="project-tech">Python | Pygame</p>
-                        <p>Collaborative 2D pixel-based RPG built at HeisenHack 2025 simulating student life across the SRM campus.</p>
-                        <div class="project-highlights">
-                            Implemented core gameplay mechanics, environment interactions, and player movement systems.
-                        </div>
+                        <p>Collaborative 2D pixel-based RPG built at HeisenHack 2025 simulating student life across the SRM campus with custom gameplay mechanics and interactions.</p>
                     </div>
                 </div>
 
-                <!-- 8. Scheduling Algorithm Simulation -->
-                <div class="project-card glass fade-in appear" data-category="systems fullstack">
+                <!-- 17. SchedulingAlgorithms-OS -->
+                <div class="project-card glass fade-in appear" data-category="systems mini">
                     <div class="project-content">
                         <span class="project-badge">Operating Systems Project</span>
-                        <h3>Scheduling Algorithm Simulation</h3>
+                        <h3>SchedulingAlgorithms-OS</h3>
                         <p class="project-tech">HTML | CSS | JavaScript</p>
-                        <p>Web-based simulation of CPU scheduling algorithms designed to visualize process execution order and scheduling behavior.</p>
-                        <div class="project-highlights">
-                            Interactive execution breakdown for comparing scheduling metrics and algorithm behavior.
+                        <p>Web-based simulation of Operating System CPU scheduling algorithms built to visualize process execution order and scheduling behavior.</p>
+                        <div class="project-links">
+                            <a href="https://github.com/SyedGMohammed75/SchedulingAlgorithms-OS" target="_blank" class="project-link">GitHub</a>
                         </div>
                     </div>
                 </div>
 
-                <!-- 9. Web Development Mini Projects -->
-                <div class="project-card glass fade-in appear" data-category="fullstack">
+                <!-- 18. BookMyStay -->
+                <div class="project-card glass fade-in appear" data-category="systems">
+                    <div class="project-content">
+                        <span class="project-badge">Java OOP Application</span>
+                        <h3>BookMyStay</h3>
+                        <p class="project-tech">Java</p>
+                        <p>Java hotel and stay booking management application structured in IntelliJ IDEA around object-oriented reservation workflows.</p>
+                        <div class="project-links">
+                            <a href="https://github.com/SyedGMohammed75/BookMyStay" target="_blank" class="project-link">GitHub</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 19. PalindromeCheckerApp -->
+                <div class="project-card glass fade-in appear" data-category="systems mini">
+                    <div class="project-content">
+                        <span class="project-badge">Java Console Utility</span>
+                        <h3>PalindromeCheckerApp</h3>
+                        <p class="project-tech">Java</p>
+                        <p>Java console application implementing string validation and palindrome checking logic.</p>
+                        <div class="project-links">
+                            <a href="https://github.com/SyedGMohammed75/PalindromeCheckerApp" target="_blank" class="project-link">GitHub</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 20. TodoList -->
+                <div class="project-card glass fade-in appear" data-category="mini">
                     <div class="project-content">
                         <span class="project-badge">Frontend Practice</span>
-                        <h3>Web Development Mini Projects</h3>
+                        <h3>TodoList</h3>
                         <p class="project-tech">HTML | CSS | JavaScript</p>
-                        <p>Collection of focused UI builds including a functional To-Do List web app and a responsive recreation of Visual Studio Code's download page.</p>
-                        <div class="project-highlights">
-                            Built to sharpen responsive CSS grid/flexbox layouts, state handling, and clean UI styling.
+                        <p>Lightweight, single-file interactive To-Do List web application for tracking and managing daily tasks in the browser.</p>
+                        <div class="project-links">
+                            <a href="https://github.com/SyedGMohammed75/TodoList" target="_blank" class="project-link">GitHub</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 21. GitHubDownloadPage -->
+                <div class="project-card glass fade-in appear" data-category="mini">
+                    <div class="project-content">
+                        <span class="project-badge">Frontend Practice</span>
+                        <h3>GitHubDownloadPage</h3>
+                        <p class="project-tech">HTML | CSS</p>
+                        <p>Static responsive landing page built with vanilla HTML and CSS to practice layout structure, typography, and button styling.</p>
+                        <div class="project-links">
+                            <a href="https://github.com/SyedGMohammed75/GitHubDownloadPage" target="_blank" class="project-link">GitHub</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 22. HelloApp -->
+                <div class="project-card glass fade-in appear" data-category="systems mini">
+                    <div class="project-content">
+                        <span class="project-badge">Java &amp; GitFlow</span>
+                        <h3>HelloApp</h3>
+                        <p class="project-tech">Java</p>
+                        <p>Simple Java application created for practicing Git version control and GitFlow branching workflows.</p>
+                        <div class="project-links">
+                            <a href="https://github.com/SyedGMohammed75/HelloApp" target="_blank" class="project-link">GitHub</a>
                         </div>
                     </div>
                 </div>

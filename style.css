@@ -564,6 +564,56 @@ nav.scrolled {
     line-height: 1.5;
 }
 
+.project-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px solid var(--glass-border);
+}
+
+.project-highlights + .project-links {
+    margin-top: 12px;
+    padding-top: 0;
+    border-top: none;
+}
+
+.project-card:not(:has(.project-highlights)) .project-links {
+    margin-top: auto;
+}
+
+.project-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 12px;
+    border-radius: 50px;
+    font-size: 0.82rem;
+    font-weight: 500;
+    background: rgba(59, 130, 246, 0.1);
+    border: 1px solid rgba(59, 130, 246, 0.25);
+    color: var(--accent-1);
+    transition: all 0.25s ease;
+}
+
+.project-link:hover {
+    background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+    border-color: transparent;
+    color: #fff;
+    transform: translateY(-2px);
+}
+
+.project-link.live-link {
+    background: rgba(139, 92, 246, 0.12);
+    border-color: rgba(139, 92, 246, 0.3);
+    color: #c4b5fd;
+}
+
+.project-link.live-link:hover {
+    color: #fff;
+}
+
 /* Experience Section */
 .experience-list {
     display: flex;
