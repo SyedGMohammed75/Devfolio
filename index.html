@@ -19,6 +19,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Noto+Serif:wght@500;600;700&family=Noto+Serif+Georgian:wght@500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="effects.css">
 </head>
 <body>
     <!-- Navbar -->
@@ -51,6 +52,7 @@
 
     <!-- Hero Section -->
     <section id="hero" class="hero">
+        <div class="hero-inner">
         <div class="hero-content fade-in">
             <p class="kicker">Computer Science · SRM IST</p>
             <h1>Hi, I'm <span class="highlight">Syed Gaffar Mohammed</span></h1>
@@ -60,6 +62,11 @@
                 <a href="#projects" class="btn primary-btn">View My Work</a>
                 <a href="#contact" class="btn secondary-btn">Contact Me</a>
             </div>
+        </div>
+        <div class="particle-portrait fade-in" aria-hidden="true">
+            <canvas id="particle-portrait" data-text="SG"></canvas>
+            <p class="portrait-hint">Move through the particles</p>
+        </div>
         </div>
     </section>
 
@@ -79,8 +86,9 @@
                     <div class="certification panel glass">
                         <h3>Certifications</h3>
                         <div class="cert-card">
-                            <div class="cert-frame mask-reveal">
-                                <img src="azure-cert.png" alt="Azure AI Fundamentals Certificate" class="cert-img">
+                            <div class="cert-frame mask-reveal" data-skeleton data-liquid>
+                                <div class="skeleton" aria-hidden="true"><span></span><span></span><span></span></div>
+                                <img src="azure-cert.png" alt="Azure AI Fundamentals Certificate" class="cert-img" width="1048" height="810" loading="lazy" decoding="async">
                             </div>
                             <div class="cert-info">
                                 <p><strong>Microsoft Certified: Azure AI Fundamentals (AI-900)</strong></p>
@@ -189,7 +197,7 @@
     <section id="projects" class="section dark-bg">
         <div class="section-container">
             <h2 class="section-title mask-reveal">Featured Projects</h2>
-            <div class="projects-grid stage-grid">
+            <div class="projects-grid stage-grid" data-expand-grid>
                 <!-- Project 1: ShieldAI -->
                 <div class="project-card glass fade-in">
                     <div class="project-content">
@@ -309,7 +317,28 @@
         </div>
     </section>
 
-    <footer class="site-footer">Syed Gaffar Mohammed · Devfolio</footer>
+    <footer class="site-footer">
+        <button type="button" class="heart-btn" aria-pressed="false">
+            <svg class="heart-svg" viewBox="0 0 24 24" aria-hidden="true">
+                <defs>
+                    <clipPath id="heart-clip"><path d="M12 20.5s-7.2-4.4-9.2-8.7C1.4 8.6 3.3 5 6.8 5c2 0 3.5 1.1 5.2 2.9C13.7 6.1 15.2 5 17.2 5c3.5 0 5.4 3.6 4 6.8-2 4.3-9.2 8.7-9.2 8.7z"/></clipPath>
+                </defs>
+                <g clip-path="url(#heart-clip)">
+                    <g class="heart-level"><path class="heart-wave" d="M0 6 Q3 4 6 6 T12 6 T18 6 T24 6 T30 6 T36 6 V26 H0 Z"/></g>
+                </g>
+                <path class="heart-outline" d="M12 20.5s-7.2-4.4-9.2-8.7C1.4 8.6 3.3 5 6.8 5c2 0 3.5 1.1 5.2 2.9C13.7 6.1 15.2 5 17.2 5c3.5 0 5.4 3.6 4 6.8-2 4.3-9.2 8.7-9.2 8.7z"/>
+            </svg>
+            <span class="heart-label">Appreciate this work</span>
+        </button>
+        <span>Syed Gaffar Mohammed · Devfolio</span>
+    </footer>
+    <svg class="svg-defs" aria-hidden="true" focusable="false">
+        <filter id="liquid-filter" x="-5%" y="-5%" width="110%" height="110%">
+            <feTurbulence type="fractalNoise" baseFrequency="0.011 0.017" numOctaves="2" seed="7" result="noise"/>
+            <feDisplacementMap in="SourceGraphic" in2="noise" scale="0" xChannelSelector="R" yChannelSelector="G"/>
+        </filter>
+    </svg>
     <script src="script.js"></script>
+    <script src="effects.js"></script>
 </body>
 </html>

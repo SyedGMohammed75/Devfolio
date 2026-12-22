@@ -282,7 +282,7 @@ function bindProgressCopy() {
             if (running) return;
             running = true;
             const started = performance.now();
-            const duration = 520;
+            const duration = 380;
             const step = (now) => {
                 const amount = Math.min(1, (now - started) / duration);
                 if (fill) fill.style.width = `${Math.round(amount * 100)}%`;

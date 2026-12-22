@@ -199,7 +199,7 @@ nav.scrolled { background: var(--glass-strong); }
     pointer-events: none;
     opacity: 0;
     z-index: 0;
-    transition: transform 0.45s var(--ease-out), width 0.45s var(--ease-out), height 0.45s var(--ease-out), opacity 0.2s linear;
+    transition: transform 0.3s var(--ease-out), width 0.3s var(--ease-out), height 0.3s var(--ease-out), opacity 0.2s linear;
 }
 
 .nav-tools { display: flex; align-items: center; gap: 8px; }
@@ -228,7 +228,7 @@ nav.scrolled { background: var(--glass-strong); }
     display: grid;
     place-items: center;
     color: var(--primary);
-    transition: transform 0.5s cubic-bezier(0.34, 1.45, 0.4, 1);
+    transition: transform 0.38s cubic-bezier(0.34, 1.45, 0.4, 1);
 }
 
 html.dark .theme-thumb { transform: translateX(26px); }
@@ -332,10 +332,10 @@ html:not(.dark) .icon-moon { filter: blur(4px); }
     text-decoration: none;
     border: 1px solid transparent;
     will-change: transform;
-    transition: background 0.25s var(--ease-out), color 0.25s var(--ease-out), border-color 0.25s var(--ease-out), transform 0.45s cubic-bezier(0.22, 1.2, 0.36, 1);
+    transition: background 0.25s var(--ease-out), color 0.25s var(--ease-out), border-color 0.25s var(--ease-out), transform 0.35s cubic-bezier(0.22, 1.2, 0.36, 1);
 }
 
-.btn.magnet-back { transition: transform 0.55s cubic-bezier(0.22, 1.4, 0.36, 1), background 0.25s var(--ease-out), color 0.25s, border-color 0.25s; }
+.btn.magnet-back { transition: transform 0.38s cubic-bezier(0.22, 1.4, 0.36, 1), background 0.25s var(--ease-out), color 0.25s, border-color 0.25s; }
 
 .primary-btn {
     background: var(--primary);
@@ -562,7 +562,7 @@ html:not(.dark) .icon-moon { filter: blur(4px); }
     color: var(--foreground);
     font-size: 0.88rem;
     border-top: 1px solid transparent;
-    transition: max-height 0.5s var(--ease-out), opacity 0.35s var(--ease-out), padding 0.4s var(--ease-out), border-color 0.3s;
+    transition: max-height 0.36s var(--ease-out), opacity 0.3s var(--ease-out), padding 0.32s var(--ease-out), border-color 0.3s;
 }
 
 .project-card.is-open .project-highlights {
@@ -707,7 +707,7 @@ html:not(.dark) .icon-moon { filter: blur(4px); }
     background: var(--glass);
     backdrop-filter: blur(16px);
     -webkit-backdrop-filter: blur(16px);
-    transition: width 0.45s var(--ease-out);
+    transition: width 0.32s var(--ease-out);
 }
 
 .search-expand.is-open { width: min(280px, 70vw); }
@@ -757,7 +757,7 @@ html:not(.dark) .icon-moon { filter: blur(4px); }
     text-decoration: none;
     font-size: 0.9rem;
     font-weight: 550;
-    transition: transform 0.45s cubic-bezier(0.22, 1.2, 0.36, 1), border-color 0.25s, background 0.25s;
+    transition: transform 0.35s cubic-bezier(0.22, 1.2, 0.36, 1), border-color 0.25s, background 0.25s;
 }
 
 .contact-item:hover { border-color: color-mix(in oklch, var(--primary) 40%, var(--border)); }
