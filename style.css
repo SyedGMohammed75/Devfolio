@@ -228,7 +228,8 @@ nav.scrolled { background: var(--glass-strong); }
     display: grid;
     place-items: center;
     color: var(--primary);
-    transition: transform 0.38s cubic-bezier(0.34, 1.45, 0.4, 1);
+    transition: transform 0.42s cubic-bezier(0.34, 1.45, 0.4, 1), width 0.28s var(--ease-out), border-radius 0.28s var(--ease-out);
+    will-change: transform;
 }
 
 html.dark .theme-thumb { transform: translateX(26px); }
@@ -236,6 +237,8 @@ html.dark .theme-thumb { transform: translateX(26px); }
 .theme-switch:active .theme-thumb,
 .theme-switch.squashing .theme-thumb {
     transform: translateX(0) scaleX(1.38) scaleY(0.72);
+    width: 29px;
+    border-radius: 46% 54% 52% 48%;
 }
 
 html.dark .theme-switch:active .theme-thumb,
@@ -243,12 +246,12 @@ html.dark .theme-switch.squashing .theme-thumb {
     transform: translateX(26px) scaleX(1.38) scaleY(0.72);
 }
 
-.theme-thumb svg { width: 14px; height: 14px; position: absolute; transition: opacity 0.25s linear, filter 0.25s linear; }
+.theme-thumb svg { width: 14px; height: 14px; position: absolute; transition: opacity 0.32s var(--ease-out), filter 0.32s var(--ease-out), transform 0.42s cubic-bezier(0.34, 1.45, 0.4, 1); }
 
-.icon-moon { opacity: 0; }
-html.dark .icon-sun { opacity: 0; filter: blur(4px); }
-html.dark .icon-moon { opacity: 1; filter: none; }
-html:not(.dark) .icon-moon { filter: blur(4px); }
+.icon-sun { opacity: 1; transform: rotate(0deg) scale(1); }
+.icon-moon { opacity: 0; filter: blur(4px); transform: rotate(-24deg) scale(0.72); }
+html.dark .icon-sun { opacity: 0; filter: blur(4px); transform: rotate(24deg) scale(0.72); }
+html.dark .icon-moon { opacity: 1; filter: none; transform: rotate(0deg) scale(1); }
 
 .hamburger {
     display: none;
@@ -274,6 +277,20 @@ html:not(.dark) .icon-moon { filter: blur(4px); }
 .hamburger[aria-expanded="true"] span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
 .hamburger[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
 .hamburger[aria-expanded="true"] span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+
+.theme-reveal {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    pointer-events: none;
+    clip-path: circle(0 at var(--reveal-x) var(--reveal-y));
+}
+
+.theme-reveal.is-active { animation: theme-reveal 0.52s var(--ease-out) forwards; }
+
+@keyframes theme-reveal {
+    to { clip-path: circle(150vmax at var(--reveal-x) var(--reveal-y)); }
+}
 
 /* Hero */
 .hero {
@@ -446,7 +463,8 @@ html:not(.dark) .icon-moon { filter: blur(4px); }
 
 .service-card {
     padding: 28px 24px;
-    transition: transform 0.45s var(--ease-out), filter 0.45s var(--ease-out), opacity 0.45s var(--ease-out), border-color 0.35s;
+    transition: transform 0.36s var(--ease-out), filter 0.36s var(--ease-out), opacity 0.36s var(--ease-out), border-color 0.36s;
+    will-change: transform, filter, opacity;
 }
 
 .service-icon {
@@ -472,6 +490,7 @@ html:not(.dark) .icon-moon { filter: blur(4px); }
     .stage-grid:hover > .project-card:not(:hover) {
         filter: blur(2px);
         opacity: 0.55;
+        transform: scale(0.985);
     }
 
     .service-card:hover,
@@ -522,7 +541,8 @@ html:not(.dark) .icon-moon { filter: blur(4px); }
     display: flex;
     flex-direction: column;
     min-height: 100%;
-    transition: transform 0.45s var(--ease-out), filter 0.45s var(--ease-out), opacity 0.45s var(--ease-out), border-color 0.35s;
+    transition: transform 0.36s var(--ease-out), filter 0.36s var(--ease-out), opacity 0.36s var(--ease-out), border-color 0.36s;
+    will-change: transform, filter, opacity;
 }
 
 .project-card.hidden { display: none; }

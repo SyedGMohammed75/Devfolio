@@ -45,12 +45,23 @@ document.addEventListener('DOMContentLoaded', () => {
                 syncThemeButton();
             };
             themeSwitch.classList.add('squashing');
-            window.setTimeout(() => themeSwitch.classList.remove('squashing'), 180);
-            if (!reduceMotion && document.startViewTransition) {
-                document.startViewTransition(apply);
-            } else {
+            window.setTimeout(() => themeSwitch.classList.remove('squashing'), 260);
+            if (reduceMotion) {
                 apply();
+                return;
             }
+            const rect = themeSwitch.getBoundingClientRect();
+            const reveal = document.createElement('div');
+            reveal.className = 'theme-reveal';
+            reveal.style.setProperty('--reveal-x', `${rect.left + rect.width / 2}px`);
+            reveal.style.setProperty('--reveal-y', `${rect.top + rect.height / 2}px`);
+            reveal.style.background = nextDark ? 'oklch(0.145 0 0)' : 'oklch(0.985 0 0)';
+            document.body.appendChild(reveal);
+            requestAnimationFrame(() => {
+                apply();
+                reveal.classList.add('is-active');
+            });
+            reveal.addEventListener('animationend', () => reveal.remove(), { once: true });
         });
     }
 
@@ -380,4 +391,12 @@ function bindFilters() {
     });
 
     input?.addEventListener('input', apply);
+
+    window.__resetProjectFilters = () => {
+        selected = 'all';
+        buttons.forEach((button) => button.classList.toggle('active', button.dataset.filter === 'all'));
+        if (input) input.value = '';
+        apply();
+        document.getElementById('filter-bar')?._glidePlace?.();
+    };
 }

@@ -250,26 +250,48 @@
     100% { transform: scale(1); }
 }
 
-/* Dither Explosion */
-.dither-burst {
-    position: fixed;
-    width: 280px;
-    height: 280px;
-    pointer-events: none;
-    z-index: 200;
-    image-rendering: pixelated;
+/* Spotlight Card + Card Spotlight */
+.spotlight-card,
+.card-spotlight {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
 }
 
+.spotlight-card::before,
+.card-spotlight::before {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    z-index: 0;
+    pointer-events: none;
+    opacity: var(--spotlight-opacity, 0);
+    transition: opacity 0.28s var(--ease-out);
+}
+
+.spotlight-card::before {
+    background: radial-gradient(320px circle at var(--spotlight-x, 50%) var(--spotlight-y, 50%), color-mix(in oklch, var(--primary) 20%, transparent), transparent 68%);
+}
+
+.card-spotlight::before {
+    background: color-mix(in oklch, var(--primary) 18%, var(--card));
+    -webkit-mask-image: radial-gradient(350px circle at var(--spotlight-x, 50%) var(--spotlight-y, 50%), white, transparent 80%);
+    mask-image: radial-gradient(350px circle at var(--spotlight-x, 50%) var(--spotlight-y, 50%), white, transparent 80%);
+}
+
+.spotlight-card > *,
+.card-spotlight > * { position: relative; z-index: 1; }
+
 /* Spiral Gallery */
-.spiral-section { position: relative; z-index: 1; padding: 8px 24px 40px; }
+.spiral-section { position: relative; z-index: 1; padding: 12px 24px 52px; overflow: visible; }
 
 .spiral-stage {
     position: relative;
     max-width: 1120px;
-    height: 520px;
+    height: 560px;
     margin: 0 auto;
-    perspective: 1100px;
-    overflow: hidden;
+    perspective: 1250px;
+    overflow: visible;
 }
 
 .spiral {
@@ -282,9 +304,9 @@
     position: absolute;
     top: 50%;
     left: 50%;
-    width: 190px;
-    height: 104px;
-    padding: 12px 14px;
+    width: clamp(168px, 18vw, 224px);
+    height: 118px;
+    padding: 14px 16px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
@@ -294,8 +316,10 @@
     background: var(--glass-strong);
     border: 1px solid var(--glass-border);
     box-shadow: var(--shadow);
+    transform-style: preserve-3d;
     backface-visibility: hidden;
-    transition: border-color 0.2s, background 0.2s;
+    will-change: transform, opacity;
+    transition: border-color 0.24s var(--ease-out), background 0.24s var(--ease-out), opacity 0.24s linear;
 }
 
 .spiral-tile.is-front { border-color: color-mix(in oklch, var(--primary) 55%, var(--border)); }
@@ -314,8 +338,9 @@
 .project-card.is-flash { animation: pulse-confirm 0.6s var(--ease-out); }
 
 @media (max-width: 520px) {
-    .spiral-stage { height: 440px; }
-    .spiral-tile { width: 150px; height: 88px; }
+    .spiral-section { padding-inline: 12px; }
+    .spiral-stage { height: 460px; perspective: 900px; }
+    .spiral-tile { width: 156px; height: 96px; padding: 11px 12px; }
     .spiral-title { font-size: 0.95rem; }
 }
 

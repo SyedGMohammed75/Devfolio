@@ -1,7 +1,8 @@
-/* Effects ported to vanilla JS from 21st.dev library components:
+/* Effects adapted from 21st.dev library components:
    Skeleton Swap (#23557), Keyframery Menu (#51732), Ripple Distortion (#7753),
    Particle Canvas (#53536), Morphing Dialog (#25363), X Morphing Heart (#52759),
-   Ripple Buttons "sonar" (#26809), Dither Button (#13544), Helix Scroll Gallery (#53852). */
+   Ripple Buttons "sonar" (#26809), Spotlight Card (#47560), Card Spotlight (#986),
+   Helix Scroll Gallery (#53852), Circular Theme Reveal (#35718), Theme Switch (#50199). */
 (() => {
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
@@ -17,6 +18,7 @@
         initExpandingCards();
         initLiquidHeart();
         initPulseConfirm();
+        initSpotlights();
         initSpiralGallery();
     });
 
@@ -346,51 +348,6 @@
         dialog.addEventListener('click', (event) => { if (event.target === dialog) close(); });
     }
 
-    /* Dither Explosion — ordered (Bayer 4x4) dithered shockwave */
-    const BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
-
-    function ditherBurst(x, y) {
-        if (reduceMotion) return;
-        const size = 280;
-        const cell = 4;
-        const n = size / cell;
-        const canvas = document.createElement('canvas');
-        canvas.className = 'dither-burst';
-        canvas.width = size;
-        canvas.height = size;
-        canvas.style.left = `${x - size / 2}px`;
-        canvas.style.top = `${y - size / 2}px`;
-        canvas.setAttribute('aria-hidden', 'true');
-        document.body.appendChild(canvas);
-        const ctx = canvas.getContext('2d');
-        ctx.fillStyle = cssVar('--primary');
-        const noise = new Float32Array(n * n).map(() => Math.random());
-        const started = performance.now();
-        const duration = 560;
-
-        const frame = (now) => {
-            const t = Math.min(1, (now - started) / duration);
-            const eased = 1 - Math.pow(1 - t, 3);
-            const radius = eased * (size / 2 - 6);
-            const band = 34 * (1 - t) + 6;
-            ctx.clearRect(0, 0, size, size);
-            for (let j = 0; j < n; j++) {
-                for (let i = 0; i < n; i++) {
-                    const dx = (i + 0.5) * cell - size / 2;
-                    const dy = (j + 0.5) * cell - size / 2;
-                    const d = Math.hypot(dx, dy);
-                    let v = 1 - Math.abs(d - radius) / band;
-                    if (v <= 0) continue;
-                    v *= (1 - t) * (0.55 + noise[j * n + i] * 0.6);
-                    if (v > (BAYER[(j % 4) * 4 + (i % 4)] + 0.5) / 16) ctx.fillRect(i * cell, j * cell, cell, cell);
-                }
-            }
-            if (t < 1) requestAnimationFrame(frame);
-            else canvas.remove();
-        };
-        requestAnimationFrame(frame);
-    }
-
     /* Pulse To Confirm — sonar ring on successful actions */
     function pulse(el) {
         el.classList.remove('pulse-confirm');
@@ -410,7 +367,52 @@
         });
     }
 
-    /* Liquid Heart — liquid rises inside the heart, then pulse + dither burst */
+    function initSpotlights() {
+        const cards = document.querySelectorAll('.project-card, .service-card, .experience-card');
+        if (reduceMotion || !finePointer || !cards.length) return;
+
+        cards.forEach((card) => {
+            card.classList.add(card.matches('.project-card') ? 'spotlight-card' : 'card-spotlight');
+            let x = 0;
+            let y = 0;
+            let targetX = 0;
+            let targetY = 0;
+            let opacity = 0;
+            let targetOpacity = 0;
+            let frameId = 0;
+
+            const render = () => {
+                x += (targetX - x) * 0.2;
+                y += (targetY - y) * 0.2;
+                opacity += (targetOpacity - opacity) * 0.18;
+                card.style.setProperty('--spotlight-x', `${x}px`);
+                card.style.setProperty('--spotlight-y', `${y}px`);
+                card.style.setProperty('--spotlight-opacity', opacity.toFixed(3));
+                if (Math.abs(targetOpacity - opacity) > 0.01 || opacity > 0.01) {
+                    frameId = requestAnimationFrame(render);
+                } else {
+                    frameId = 0;
+                }
+            };
+
+            const place = (event) => {
+                const rect = card.getBoundingClientRect();
+                targetX = event.clientX - rect.left;
+                targetY = event.clientY - rect.top;
+                targetOpacity = 1;
+                if (!frameId) frameId = requestAnimationFrame(render);
+            };
+
+            card.addEventListener('pointerenter', place);
+            card.addEventListener('pointermove', place);
+            card.addEventListener('pointerleave', () => {
+                targetOpacity = 0;
+                if (!frameId) frameId = requestAnimationFrame(render);
+            });
+        });
+    }
+
+    /* Liquid Heart — liquid rises inside the heart, then pulses */
     function initLiquidHeart() {
         document.querySelectorAll('.heart-btn').forEach((button) => {
             const label = button.querySelector('.heart-label');
@@ -422,14 +424,12 @@
                 void button.offsetWidth;
                 button.classList.add('is-squish');
                 if (!liked) return;
-                const icon = button.querySelector('.heart-svg').getBoundingClientRect();
                 pulse(button);
-                ditherBurst(icon.left + icon.width / 2, icon.top + icon.height / 2);
             });
         });
     }
 
-    /* Spiral Gallery — helix of project tiles turning with scroll */
+    /* Spiral Gallery — Helix Scroll Gallery layout and scroll model */
     function initSpiralGallery() {
         const stage = document.getElementById('spiral-stage');
         const helix = document.getElementById('spiral');
@@ -444,69 +444,71 @@
             const tile = document.createElement('a');
             tile.className = 'spiral-tile';
             tile.href = `#${card.id}`;
-            tile.innerHTML = `<span class="spiral-index"></span><span class="spiral-title"></span><span class="spiral-tech"></span>`;
+            tile.innerHTML = '<span class="spiral-index"></span><span class="spiral-title"></span><span class="spiral-tech"></span>';
             tile.querySelector('.spiral-index').textContent = String(i + 1).padStart(2, '0');
             tile.querySelector('.spiral-title').textContent = title;
             tile.querySelector('.spiral-tech').textContent = tech;
-            tile.addEventListener('click', () => {
-                card.classList.remove('is-flash');
-                void card.offsetWidth;
-                card.classList.add('is-flash');
+            tile.addEventListener('click', (event) => {
+                event.preventDefault();
+                window.__resetProjectFilters?.();
+                requestAnimationFrame(() => {
+                    card.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+                    card.classList.remove('is-flash');
+                    void card.offsetWidth;
+                    card.classList.add('is-flash');
+                });
             });
             helix.appendChild(tile);
             return tile;
         });
 
-        const STEP_ANGLE = 40;
-        let radius = 260;
-        let stepY = 20;
-        let auto = 0;
+        const mid = (tiles.length - 1) / 2;
+        const stepAngle = tiles.length > 12 ? 34 : 40;
+        let radius = 240;
+        let stepY = 28;
+        let rotation = 0;
+        let targetRotation = 0;
         let frameId = 0;
-        let visible = true;
 
         const measure = () => {
-            const w = stage.clientWidth;
-            radius = Math.max(140, Math.min(280, w * 0.32));
-            stepY = w < 520 ? 16 : 20;
+            const width = stage.clientWidth;
+            radius = Math.max(145, Math.min(275, width * 0.28));
+            stepY = width < 540 ? 23 : 30;
+        };
+
+        const updateTarget = () => {
+            const rect = stage.getBoundingClientRect();
+            const travel = Math.max(window.innerHeight, rect.height);
+            const progress = Math.max(-0.35, Math.min(1.35, (window.innerHeight - rect.top) / (window.innerHeight + travel)));
+            targetRotation = progress * 300;
         };
 
         const render = () => {
-            const rect = stage.getBoundingClientRect();
-            const progress = 1 - (rect.top + rect.height) / (window.innerHeight + rect.height);
-            const rotation = auto + progress * 360;
-            const mid = (tiles.length - 1) / 2;
+            const distance = targetRotation - rotation;
+            rotation += reduceMotion ? distance : distance * 0.12;
             tiles.forEach((tile, i) => {
-                const angle = i * STEP_ANGLE - rotation;
-                const facing = Math.cos((angle * Math.PI) / 180);
+                const angle = i * stepAngle - rotation;
+                const radians = angle * Math.PI / 180;
+                const facing = Math.cos(radians);
+                const depth = (facing + 1) / 2;
                 tile.style.transform = `translate(-50%, -50%) translateY(${(i - mid) * stepY}px) rotateY(${angle}deg) translateZ(${radius}px)`;
-                tile.style.opacity = (0.18 + Math.max(0, facing) * 0.82).toFixed(3);
-                tile.style.zIndex = String(Math.round((facing + 1) * 100));
-                tile.classList.toggle('is-front', facing > 0.94);
-                tile.tabIndex = facing > 0 ? 0 : -1;
+                tile.style.opacity = (0.3 + depth * 0.7).toFixed(3);
+                tile.style.zIndex = String(Math.round(depth * 1000));
+                tile.classList.toggle('is-front', facing > 0.82);
+                tile.tabIndex = facing > 0.18 ? 0 : -1;
             });
+            if (!reduceMotion && Math.abs(distance) > 0.08) frameId = requestAnimationFrame(render);
+            else frameId = 0;
         };
 
-        const loop = () => {
-            auto += 0.08;
-            render();
-            frameId = visible ? requestAnimationFrame(loop) : 0;
+        const requestRender = () => {
+            updateTarget();
+            if (!frameId) frameId = requestAnimationFrame(render);
         };
 
         measure();
-        render();
-        window.addEventListener('resize', () => { measure(); render(); });
-        if (reduceMotion) return;
-        window.addEventListener('scroll', () => { if (!frameId) render(); }, { passive: true });
-        stage.addEventListener('pointerenter', () => { visible = false; });
-        stage.addEventListener('pointerleave', () => { visible = true; if (!frameId) frameId = requestAnimationFrame(loop); });
-        stage.addEventListener('focusin', () => { visible = false; });
-        if ('IntersectionObserver' in window) {
-            new IntersectionObserver(([entry]) => {
-                visible = entry.isIntersecting && !stage.matches(':hover');
-                if (visible && !frameId) frameId = requestAnimationFrame(loop);
-            }).observe(stage);
-        } else {
-            frameId = requestAnimationFrame(loop);
-        }
+        requestRender();
+        window.addEventListener('resize', () => { measure(); requestRender(); });
+        window.addEventListener('scroll', requestRender, { passive: true });
     }
 })();
