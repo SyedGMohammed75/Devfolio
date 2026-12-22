@@ -4,28 +4,47 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Projects | Syed's Devfolio</title>
-    <!-- Google Fonts -->
+    <script>
+        (function () {
+            try {
+                var stored = localStorage.getItem('devfolio-theme');
+                var theme = stored || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+                document.documentElement.dataset.theme = theme;
+                document.documentElement.classList.add('js');
+                if (theme === 'dark') document.documentElement.classList.add('dark');
+            } catch (e) {}
+        })();
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Noto+Serif:wght@500;600;700&family=Noto+Serif+Georgian:wght@500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <!-- Navbar -->
     <nav id="navbar">
         <div class="nav-content">
-            <a href="index.html" class="logo">Syed G <span>Mohammed</span></a>
-            <ul class="nav-links">
-                <li><a href="index.html#about">About</a></li>
-                <li><a href="index.html#experience">Experience</a></li>
-                <li><a href="index.html#services">Services</a></li>
-                <li><a href="projects.html" class="active">Projects</a></li>
-                <li><a href="index.html#contact">Contact</a></li>
-            </ul>
-            <div class="hamburger">
-                <span></span>
-                <span></span>
-                <span></span>
+            <a href="index.html" class="logo">Syed <span>Gaffar</span></a>
+            <div class="nav-links glide-pills">
+                <span class="glide-indicator" aria-hidden="true"></span>
+                <a href="index.html#about">About</a>
+                <a href="index.html#experience">Experience</a>
+                <a href="index.html#services">Services</a>
+                <a href="projects.html" class="active">Projects</a>
+                <a href="index.html#contact">Contact</a>
+            </div>
+            <div class="nav-tools">
+                <button type="button" class="theme-switch" id="theme-switch" aria-label="Switch to dark theme" aria-pressed="false">
+                    <span class="theme-thumb" aria-hidden="true">
+                        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>
+                        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 14.5A8.5 8.5 0 1 1 9.5 3 7 7 0 0 0 21 14.5z"></path></svg>
+                    </span>
+                </button>
+                <button type="button" class="hamburger" aria-label="Open menu" aria-expanded="false">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
             </div>
         </div>
     </nav>
@@ -33,23 +52,30 @@
     <!-- Page Header -->
     <header class="page-header">
         <div class="page-header-content fade-in appear">
-            <h1>All <span class="highlight">Projects</span></h1>
+            <h1 class="mask-reveal">All <span class="highlight">Projects</span></h1>
             <p>Every project across my GitHub repositories, hackathons, and coursework builds.</p>
-            <div class="filter-bar">
-                <button class="filter-btn active" data-filter="all">All (18)</button>
-                <button class="filter-btn" data-filter="ai">AI &amp; ML</button>
-                <button class="filter-btn" data-filter="fullstack">Full-Stack &amp; Web</button>
-                <button class="filter-btn" data-filter="systems">Systems &amp; Java</button>
+            <div class="archive-tools">
+                <div class="search-expand" id="search-expand">
+                    <button type="button" class="search-toggle" aria-label="Search projects" aria-expanded="false">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                    </button>
+                    <input type="search" placeholder="Search projects" aria-label="Search projects">
+                </div>
+                <div class="filter-bar glide-pills" id="filter-bar">
+                    <span class="glide-indicator" aria-hidden="true"></span>
+                    <button class="filter-btn active" data-filter="all">All (18)</button>
+                    <button class="filter-btn" data-filter="ai">AI &amp; ML</button>
+                    <button class="filter-btn" data-filter="fullstack">Full-Stack &amp; Web</button>
+                    <button class="filter-btn" data-filter="systems">Systems &amp; Java</button>
+                </div>
             </div>
         </div>
-        <div class="blob blob-1"></div>
-        <div class="blob blob-2"></div>
     </header>
 
     <!-- All Projects Grid -->
     <section class="section dark-bg">
         <div class="section-container">
-            <div class="projects-grid">
+            <div class="projects-grid stage-grid">
                 <!-- 1. ShieldAI -->
                 <div class="project-card glass fade-in appear" data-category="ai fullstack">
                     <div class="project-content">
@@ -320,6 +346,7 @@
                     </div>
                 </div>
             </div>
+            <p class="empty-state" id="empty-state">No projects match that search.</p>
 
             <div class="projects-cta fade-in">
                 <a href="index.html" class="btn secondary-btn">
@@ -330,6 +357,7 @@
         </div>
     </section>
 
+    <footer class="site-footer">Syed Gaffar Mohammed · Devfolio</footer>
     <script src="script.js"></script>
 </body>
 </html>
