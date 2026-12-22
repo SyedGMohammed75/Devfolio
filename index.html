@@ -11,34 +11,75 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
+    <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+    <div class="ambient-backdrop" aria-hidden="true">
+        <span class="orb orb-1"></span>
+        <span class="orb orb-2"></span>
+        <span class="orb orb-3"></span>
+    </div>
+    <!-- Global SVG Filters (Liquid Distortion) -->
+    <svg class="svg-defs" width="0" height="0" style="position:absolute;pointer-events:none;" aria-hidden="true">
+        <defs>
+            <filter id="liquid-distortion-filter" x="-15%" y="-15%" width="130%" height="130%">
+                <feTurbulence id="liquid-turb" type="fractalNoise" baseFrequency="0.012 0.018" numOctaves="2" seed="7" result="noise" />
+                <feDisplacementMap id="liquid-disp" in="SourceGraphic" in2="noise" scale="14" xChannelSelector="R" yChannelSelector="G" />
+            </filter>
+        </defs>
+    </svg>
+    <canvas id="dither-canvas" aria-hidden="true"></canvas>
+
     <!-- Navbar -->
     <nav id="navbar">
         <div class="nav-content">
             <a href="#hero" class="logo">Syed G <span>Mohammed</span></a>
-            <ul class="nav-links">
+            <ul class="nav-links" id="nav-links">
+                <span class="nav-glider" aria-hidden="true"></span>
                 <li><a href="#about">About</a></li>
                 <li><a href="#experience">Experience</a></li>
                 <li><a href="#services">Services</a></li>
                 <li><a href="#projects">Projects</a></li>
                 <li><a href="#contact">Contact</a></li>
             </ul>
-            <div class="hamburger">
-                <span></span>
-                <span></span>
-                <span></span>
+            <div class="nav-actions">
+                <button type="button" id="fx-toggle" class="squash-toggle active" aria-pressed="true" title="Toggle Liquid FX">
+                    <span class="squash-track"><span class="squash-thumb"></span></span>
+                    <span class="icon-stack">
+                        <svg class="icon-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path></svg>
+                        <svg class="icon-secondary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path></svg>
+                    </span>
+                    <span class="squash-label">Liquid</span>
+                </button>
+                <button type="button" class="hamburger" aria-label="Toggle Menu" aria-expanded="false">
+                    <span class="icon-stack">
+                        <svg class="icon-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"></line><line x1="4" y1="12" x2="20" y2="12"></line><line x1="4" y1="17" x2="20" y2="17"></line></svg>
+                        <svg class="icon-secondary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="6" y1="6" x2="18" y2="18"></line><line x1="18" y1="6" x2="6" y2="18"></line></svg>
+                    </span>
+                </button>
             </div>
         </div>
     </nav>
 
     <!-- Hero Section -->
     <section id="hero" class="hero">
-        <div class="hero-content fade-in">
-            <h1>Hi, I'm <span class="highlight">Syed Gaffar Mohammed</span></h1>
-            <h2>B.Tech Computer Science Engineering Student</h2>
-            <p>Building AI-integrated platforms, full-stack applications, and algorithmic systems.</p>
-            <div class="hero-buttons">
-                <a href="#projects" class="btn primary-btn">View My Work</a>
-                <a href="#contact" class="btn secondary-btn">Contact Me</a>
+        <div class="hero-layout">
+            <div class="hero-content fade-in appear">
+                <div class="pulse-beacon">
+                    <span class="pulse-dot"></span>
+                    <span>Open to Internships &amp; Collaborations</span>
+                </div>
+                <h1 class="hero-mask">Hi, I'm <span class="highlight">Syed Gaffar Mohammed</span></h1>
+                <h2>B.Tech Computer Science Engineering Student</h2>
+                <p>Building AI-integrated platforms, full-stack applications, and algorithmic systems.</p>
+                <div class="hero-buttons">
+                    <a href="#projects" class="btn primary-btn magnetic">View My Work</a>
+                    <a href="#contact" class="btn secondary-btn magnetic">Contact Me</a>
+                </div>
+            </div>
+            <div class="hero-visual fade-in appear">
+                <div class="portrait-frame" id="portrait-frame" title="Move cursor to interact · Click for Dither Explosion">
+                    <canvas id="particle-portrait"></canvas>
+                </div>
+                <span class="portrait-caption">Move cursor to scatter · Click for Dither Explosion</span>
             </div>
         </div>
         <div class="blob blob-1"></div>
@@ -48,7 +89,7 @@
     <!-- About Section -->
     <section id="about" class="section">
         <div class="section-container">
-            <h2 class="section-title fade-in">About Me</h2>
+            <h2 class="section-title mask-reveal">About Me</h2>
             <div class="about-content">
                 <div class="about-text fade-in">
                     <p>Pre-final year Computer Science Engineering (Cloud Computing) student at SRM IST with experience building AI-integrated platforms, full-stack applications, and algorithmic systems in Python, Java, C/C++, and TypeScript. Built and deployed ShieldAI for Guidewire DevTrails 2026, advancing to Round 2.</p>
@@ -69,7 +110,7 @@
                         </div>
                     </div>
                 </div>
-                <div class="skills-container fade-in">
+                <div class="skills-container skills-panel fade-in">
                     <h3>Technical Skills</h3>
                     <div class="skill-category">
                         <h4>Languages</h4>
@@ -109,7 +150,7 @@
     <!-- Experience Section -->
     <section id="experience" class="section dark-bg">
         <div class="section-container">
-            <h2 class="section-title fade-in">Experience & Leadership</h2>
+            <h2 class="section-title mask-reveal">Experience &amp; Leadership</h2>
             <div class="experience-list">
                 <div class="experience-card glass fade-in">
                     <div class="experience-header">
@@ -138,8 +179,8 @@
     <!-- Services Section -->
     <section id="services" class="section">
         <div class="section-container">
-            <h2 class="section-title fade-in">What I Do</h2>
-            <div class="services-grid">
+            <h2 class="section-title mask-reveal">What I Do</h2>
+            <div class="services-grid stage-focus">
                 <div class="service-card glass fade-in">
                     <div class="service-icon icon-blue">
                         <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
@@ -168,85 +209,109 @@
     <!-- Projects Section -->
     <section id="projects" class="section dark-bg">
         <div class="section-container">
-            <h2 class="section-title fade-in">Featured Projects</h2>
-            <div class="projects-grid">
+            <h2 class="section-title mask-reveal">Featured Projects</h2>
+            <div class="projects-grid stage-focus">
                 <!-- Project 1: ShieldAI -->
-                <div class="project-card glass fade-in">
+                <div class="project-card glass fade-in" data-project-id="shieldai" data-highlights="Sub-2s AI response latency, concurrent non-blocking webhooks, automated APScheduler payouts across 3 rain tiers (INR 150/250/400), and structured exception logging.">
                     <div class="project-content">
                         <span class="project-badge">Guidewire DevTrails 2026 — Round 2</span>
                         <h3>ShieldAI</h3>
                         <p class="project-tech">Python | FastAPI | TiDB Cloud | Telegram</p>
                         <p>Multi-service parametric protection platform for delivery riders with async FastAPI, concurrent webhooks, automated APScheduler weather payouts, and sub-2s AI responses.</p>
                         <div class="project-links">
-                            <a href="https://github.com/SyedGMohammed75/ShieldAI-bot" target="_blank" class="project-link">GitHub</a>
-                            <a href="https://shield-ai-bot.vercel.app" target="_blank" class="project-link live-link">Live Demo</a>
+                            <a href="https://github.com/SyedGMohammed75/ShieldAI-bot" target="_blank" class="project-link magnetic">GitHub</a>
+                            <a href="https://shield-ai-bot.vercel.app" target="_blank" class="project-link live-link magnetic">Live Demo</a>
+                            <button type="button" class="liquid-heart-btn" data-heart="shieldai" aria-label="Like ShieldAI">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+                                <span class="heart-count">0</span>
+                            </button>
                         </div>
                     </div>
                 </div>
                 <!-- Project 2: AccessLocal -->
-                <div class="project-card glass fade-in">
+                <div class="project-card glass fade-in" data-project-id="accesslocal" data-highlights="Integrated Assistive Suite with TTS, hands-free voice commands, dictation, dwell auto-click, dyslexia mode, high contrast, and color-blindness filters.">
                     <div class="project-content">
-                        <span class="project-badge">Full-Stack & Assistive Tech</span>
+                        <span class="project-badge">Full-Stack &amp; Assistive Tech</span>
                         <h3>AccessLocal</h3>
                         <p class="project-tech">React | Bun | Elysia | SQLite | Leaflet</p>
                         <p>Accessibility-friendly local services directory paired with an assistive suite featuring text-to-speech, voice commands, dwell auto-click, dyslexia mode, and contrast filters.</p>
                         <div class="project-links">
-                            <a href="https://github.com/SyedGMohammed75/AccessLocal" target="_blank" class="project-link">GitHub</a>
+                            <a href="https://github.com/SyedGMohammed75/AccessLocal" target="_blank" class="project-link magnetic">GitHub</a>
+                            <button type="button" class="liquid-heart-btn" data-heart="accesslocal" aria-label="Like AccessLocal">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+                                <span class="heart-count">0</span>
+                            </button>
                         </div>
                     </div>
                 </div>
                 <!-- Project 3: UrbanFlow AI -->
-                <div class="project-card glass fade-in">
+                <div class="project-card glass fade-in" data-project-id="urbanflow" data-highlights="Live benchmarking of A*, UCS, Greedy Best-First, BFS, and DFS alongside CSPTrafficFilter domain pruning, congestion control, and emergency preemption.">
                     <div class="project-content">
-                        <span class="project-badge">Multi-Agent AI & CSP</span>
+                        <span class="project-badge">Multi-Agent AI &amp; CSP</span>
                         <h3>UrbanFlow AI</h3>
                         <p class="project-tech">Python | Graph Search | Constraint Satisfaction</p>
                         <p>Multi-agent smart traffic navigation platform modeling urban road graphs with live A*, UCS, Greedy, BFS, and DFS benchmarking alongside CSP congestion and emergency control.</p>
                         <div class="project-links">
-                            <a href="https://github.com/SyedGMohammed75/Urbanflow-AI" target="_blank" class="project-link">GitHub</a>
+                            <a href="https://github.com/SyedGMohammed75/Urbanflow-AI" target="_blank" class="project-link magnetic">GitHub</a>
+                            <button type="button" class="liquid-heart-btn" data-heart="urbanflow" aria-label="Like UrbanFlow AI">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+                                <span class="heart-count">0</span>
+                            </button>
                         </div>
                     </div>
                 </div>
                 <!-- Project 4: SeaSentinel -->
-                <div class="project-card glass fade-in">
+                <div class="project-card glass fade-in" data-project-id="seasentinel" data-highlights="Outperformed six baseline classifiers, reaching 92.58% accuracy, 97.62% recall, and 97.97% ROC-AUC, paired with an offline interactive dashboard.">
                     <div class="project-content">
                         <span class="project-badge">Big Data Essentials — AI/ML</span>
                         <h3>SeaSentinel</h3>
                         <p class="project-tech">Python | TensorFlow | Scikit-learn | XGBoost</p>
                         <p>Dual-branch hybrid ML system (STAG-Net BiLSTM + XGBoost) classifying AIS fishing trajectories across four gear types, reaching 92.58% accuracy and 97.97% ROC-AUC.</p>
                         <div class="project-links">
-                            <a href="https://github.com/SyedGMohammed75/SeaSentinel" target="_blank" class="project-link">GitHub</a>
+                            <a href="https://github.com/SyedGMohammed75/SeaSentinel" target="_blank" class="project-link magnetic">GitHub</a>
+                            <button type="button" class="liquid-heart-btn" data-heart="seasentinel" aria-label="Like SeaSentinel">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+                                <span class="heart-count">0</span>
+                            </button>
                         </div>
                     </div>
                 </div>
                 <!-- Project 5: Roomify -->
-                <div class="project-card glass fade-in">
+                <div class="project-card glass fade-in" data-project-id="roomify" data-highlights="Includes interior style presets, custom architectural notes, persistent KV project storage, and an interactive before/after comparison slider.">
                     <div class="project-content">
                         <span class="project-badge">Generative AI SaaS</span>
                         <h3>Roomify</h3>
                         <p class="project-tech">React 19 | TypeScript | Tailwind v4 | Puter.js</p>
                         <p>Serverless AI architectural workspace converting 2D floor plans into photorealistic 3D renders with interior style presets, persistent KV storage, and before/after comparison.</p>
                         <div class="project-links">
-                            <a href="https://github.com/SyedGMohammed75/Roomify" target="_blank" class="project-link">GitHub</a>
+                            <a href="https://github.com/SyedGMohammed75/Roomify" target="_blank" class="project-link magnetic">GitHub</a>
+                            <button type="button" class="liquid-heart-btn" data-heart="roomify" aria-label="Like Roomify">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+                                <span class="heart-count">0</span>
+                            </button>
                         </div>
                     </div>
                 </div>
                 <!-- Project 6: KnapSolve -->
-                <div class="project-card glass fade-in">
+                <div class="project-card glass fade-in" data-project-id="knapsolve" data-highlights="0/1 Knapsack at O(nW) complexity with full backtracking, 5-factor Dynamic Value ranking formula, and a custom dashboard with efficiency scoring.">
                     <div class="project-content">
-                        <span class="project-badge">C IPC & Optimization</span>
+                        <span class="project-badge">C IPC &amp; Optimization</span>
                         <h3>KnapSolve</h3>
                         <p class="project-tech">C | Node.js | Express | HTML/CSS/JS</p>
                         <p>Inventory optimization engine linking a native C 0/1 Knapsack DP service (O(nW) with backtracking and 5-factor Dynamic Value) to a Node.js/Express API via async IPC.</p>
                         <div class="project-links">
-                            <a href="https://github.com/SyedGMohammed75/KnapSolve" target="_blank" class="project-link">GitHub</a>
+                            <a href="https://github.com/SyedGMohammed75/KnapSolve" target="_blank" class="project-link magnetic">GitHub</a>
+                            <button type="button" class="liquid-heart-btn" data-heart="knapsolve" aria-label="Like KnapSolve">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+                                <span class="heart-count">0</span>
+                            </button>
                         </div>
                     </div>
                 </div>
             </div>
             <div class="projects-cta fade-in">
                 <p>Showing top 6 featured projects. View all 22 projects across GitHub and hackathons on the Projects page.</p>
-                <a href="projects.html" class="btn primary-btn">
+                <a href="projects.html" class="btn primary-btn magnetic">
                     <span>View All Projects (22)</span>
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
                 </a>
@@ -257,34 +322,66 @@
     <!-- Contact Section -->
     <section id="contact" class="section">
         <div class="section-container">
-            <h2 class="section-title fade-in">Get In Touch</h2>
+            <h2 class="section-title mask-reveal">Get In Touch</h2>
             <div class="contact-content glass fade-in">
                 <p>Feel free to reach out if you're looking for a developer, have a question, or just want to connect.</p>
                 <div class="contact-links">
-                    <a href="mailto:psychc75@gmail.com" class="contact-item">
+                    <a href="mailto:psychc75@gmail.com" class="contact-item magnetic">
                         <span class="icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg></span> 
                         <span>psychc75@gmail.com</span>
                     </a>
-                    <a href="https://github.com/SyedGMohammed75" target="_blank" class="contact-item">
+                    <a href="https://github.com/SyedGMohammed75" target="_blank" class="contact-item magnetic">
                         <span class="icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg></span> 
                         <span>GitHub</span>
                     </a>
-                    <a href="https://www.linkedin.com/in/syedgmohammed/" target="_blank" class="contact-item">
+                    <a href="https://www.linkedin.com/in/syedgmohammed/" target="_blank" class="contact-item magnetic">
                         <span class="icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg></span> 
                         <span>LinkedIn</span>
                     </a>
-                    <a href="https://leetcode.com/u/psychc75/" target="_blank" class="contact-item">
+                    <a href="https://leetcode.com/u/psychc75/" target="_blank" class="contact-item magnetic">
                         <span class="icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3l-6 6 6 6"></path><path d="M8 12h12"></path></svg></span> 
                         <span>LeetCode</span>
                     </a>
-                    <a href="tel:8825791891" class="contact-item">
+                    <a href="tel:8825791891" class="contact-item magnetic">
                         <span class="icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect><line x1="12" y1="18" x2="12.01" y2="18"></line></svg></span> 
                         <span>+91 8825791891</span>
                     </a>
                 </div>
+                <div class="contact-actions-row">
+                    <button type="button" id="hold-copy-btn" class="hold-btn pulse-burst magnetic" data-copy="psychc75@gmail.com">
+                        <span class="hold-fill"></span>
+                        <span class="btn-inner">
+                            <span class="icon-stack">
+                                <svg class="icon-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                                <svg class="icon-secondary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                            </span>
+                            <span class="hold-label">Hold to Copy Email</span>
+                        </span>
+                    </button>
+                    <button type="button" id="save-vcard-btn" class="progress-btn pulse-burst magnetic">
+                        <span class="progress-fill"></span>
+                        <span class="btn-inner">
+                            <span class="icon-stack">
+                                <svg class="icon-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                                <svg class="icon-secondary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                            </span>
+                            <span class="progress-label">Save Contact (.vcf)</span>
+                        </span>
+                    </button>
+                </div>
             </div>
         </div>
     </section>
+
+    <!-- Expanding Element + Stage The Focus Project Modal -->
+    <div id="project-modal" class="project-modal" aria-hidden="true" role="dialog" aria-modal="true">
+        <div class="project-modal-card">
+            <button type="button" class="modal-close-btn" aria-label="Close modal">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+            </button>
+            <div id="project-modal-body"></div>
+        </div>
+    </div>
 
 
 
