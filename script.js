@@ -55,7 +55,7 @@ document.addEventListener('DOMContentLoaded', () => {
             reveal.className = 'theme-reveal';
             reveal.style.setProperty('--reveal-x', `${rect.left + rect.width / 2}px`);
             reveal.style.setProperty('--reveal-y', `${rect.top + rect.height / 2}px`);
-            reveal.style.background = nextDark ? 'oklch(0.145 0 0)' : 'oklch(0.985 0 0)';
+            reveal.style.background = 'var(--background)';
             document.body.appendChild(reveal);
             requestAnimationFrame(() => {
                 apply();
