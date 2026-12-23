@@ -14,7 +14,6 @@
         initSkeletonHandoff();
         initOriginMenu();
         initLiquidDistortion();
-        initParticlePortrait();
         initExpandingCards();
         initLiquidHeart();
         initPulseConfirm();
@@ -105,140 +104,6 @@
                 last = null;
             });
         });
-    }
-
-    /* Particle Portrait — particles assemble into initials and scatter from the cursor */
-    function initParticlePortrait() {
-        const canvas = document.getElementById('particle-portrait');
-        if (!canvas) return;
-        const ctx = canvas.getContext('2d');
-        const word = canvas.dataset.text || 'SG';
-        let particles = [];
-        let width = 0;
-        let height = 0;
-        let dpr = 1;
-        let running = false;
-        let visible = true;
-        let frameId = 0;
-        const pointer = { x: -9999, y: -9999 };
-        let colors = { primary: '', ink: '' };
-
-        const readColors = () => {
-            colors = { primary: cssVar('--primary'), ink: cssVar('--foreground') };
-        };
-
-        const build = () => {
-            const rect = canvas.getBoundingClientRect();
-            if (!rect.width || !rect.height) return;
-            dpr = Math.min(window.devicePixelRatio || 1, 2);
-            width = rect.width;
-            height = rect.height;
-            canvas.width = Math.round(width * dpr);
-            canvas.height = Math.round(height * dpr);
-            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
-            const off = document.createElement('canvas');
-            off.width = Math.round(width);
-            off.height = Math.round(height);
-            const octx = off.getContext('2d');
-            const fontSize = Math.min(height * 0.78, width / (word.length * 0.62));
-            octx.fillStyle = '#000';
-            octx.textAlign = 'center';
-            octx.textBaseline = 'middle';
-            octx.font = `700 ${fontSize}px "Noto Serif", Georgia, serif`;
-            octx.fillText(word, width / 2, height / 2 + fontSize * 0.04);
-
-            const gap = width < 360 ? 5 : 6;
-            const data = octx.getImageData(0, 0, off.width, off.height).data;
-            const previous = particles;
-            particles = [];
-            for (let y = 0; y < off.height; y += gap) {
-                for (let x = 0; x < off.width; x += gap) {
-                    if (data[(y * off.width + x) * 4 + 3] > 128) {
-                        const old = previous[particles.length];
-                        particles.push({
-                            hx: x,
-                            hy: y,
-                            x: old ? old.x : Math.random() * width,
-                            y: old ? old.y : Math.random() * height,
-                            vx: 0,
-                            vy: 0,
-                            accent: Math.random() < 0.42,
-                            r: Math.random() * 0.8 + 1.1,
-                        });
-                    }
-                }
-            }
-            if (reduceMotion) {
-                particles.forEach((p) => { p.x = p.hx; p.y = p.hy; });
-                draw();
-            }
-        };
-
-        const draw = () => {
-            ctx.clearRect(0, 0, width, height);
-            ctx.fillStyle = colors.ink;
-            ctx.globalAlpha = 0.55;
-            ctx.beginPath();
-            particles.forEach((p) => { if (!p.accent) { ctx.moveTo(p.x + p.r, p.y); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); } });
-            ctx.fill();
-            ctx.globalAlpha = 1;
-            ctx.fillStyle = colors.primary;
-            ctx.beginPath();
-            particles.forEach((p) => { if (p.accent) { ctx.moveTo(p.x + p.r, p.y); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); } });
-            ctx.fill();
-        };
-
-        const step = () => {
-            const radius = 80;
-            particles.forEach((p) => {
-                const dx = p.x - pointer.x;
-                const dy = p.y - pointer.y;
-                const dist = Math.hypot(dx, dy);
-                if (dist < radius && dist > 0.01) {
-                    const force = (1 - dist / radius) * 5;
-                    p.vx += (dx / dist) * force;
-                    p.vy += (dy / dist) * force;
-                }
-                p.vx += (p.hx - p.x) * 0.045;
-                p.vy += (p.hy - p.y) * 0.045;
-                p.vx *= 0.82;
-                p.vy *= 0.82;
-                p.x += p.vx;
-                p.y += p.vy;
-            });
-            draw();
-            frameId = running && visible ? requestAnimationFrame(step) : 0;
-        };
-
-        const start = () => {
-            if (reduceMotion || frameId) return;
-            running = true;
-            frameId = requestAnimationFrame(step);
-        };
-
-        readColors();
-        const ready = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
-        ready.then(() => { build(); start(); });
-
-        new ResizeObserver(() => build()).observe(canvas);
-        new MutationObserver(() => { readColors(); if (reduceMotion) draw(); })
-            .observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
-
-        if ('IntersectionObserver' in window) {
-            new IntersectionObserver(([entry]) => {
-                visible = entry.isIntersecting;
-                if (visible) start();
-            }).observe(canvas);
-        }
-
-        const host = canvas.parentElement;
-        host.addEventListener('pointermove', (event) => {
-            const rect = canvas.getBoundingClientRect();
-            pointer.x = event.clientX - rect.left;
-            pointer.y = event.clientY - rect.top;
-        });
-        host.addEventListener('pointerleave', () => { pointer.x = -9999; pointer.y = -9999; });
     }
 
     /* Expanding Element — featured card morphs into a detail dialog (FLIP) */
@@ -462,25 +327,24 @@
             return tile;
         });
 
-        const mid = (tiles.length - 1) / 2;
-        const stepAngle = tiles.length > 12 ? 34 : 40;
+        const stepAngle = 30;
         let radius = 240;
-        let stepY = 28;
+        let verticalRadius = 150;
         let rotation = 0;
         let targetRotation = 0;
         let frameId = 0;
 
         const measure = () => {
             const width = stage.clientWidth;
-            radius = Math.max(145, Math.min(275, width * 0.28));
-            stepY = width < 540 ? 23 : 30;
+            radius = Math.max(150, Math.min(250, width * 0.28));
+            verticalRadius = width < 540 ? 105 : 155;
         };
 
         const updateTarget = () => {
             const rect = stage.getBoundingClientRect();
-            const travel = Math.max(window.innerHeight, rect.height);
-            const progress = Math.max(-0.35, Math.min(1.35, (window.innerHeight - rect.top) / (window.innerHeight + travel)));
-            targetRotation = progress * 300;
+            const travel = Math.max(1, window.innerHeight + rect.height);
+            const progress = Math.max(0, Math.min(1, (window.innerHeight - rect.top) / travel));
+            targetRotation = progress * 360;
         };
 
         const render = () => {
@@ -491,11 +355,12 @@
                 const radians = angle * Math.PI / 180;
                 const facing = Math.cos(radians);
                 const depth = (facing + 1) / 2;
-                tile.style.transform = `translate(-50%, -50%) translateY(${(i - mid) * stepY}px) rotateY(${angle}deg) translateZ(${radius}px)`;
-                tile.style.opacity = (0.3 + depth * 0.7).toFixed(3);
+                const y = Math.sin(radians * 0.5) * verticalRadius;
+                tile.style.transform = `translate(-50%, -50%) translateY(${y}px) rotateY(${angle}deg) translateZ(${radius}px) scale(${0.82 + depth * 0.18})`;
+                tile.style.opacity = (0.58 + depth * 0.42).toFixed(3);
                 tile.style.zIndex = String(Math.round(depth * 1000));
                 tile.classList.toggle('is-front', facing > 0.82);
-                tile.tabIndex = facing > 0.18 ? 0 : -1;
+                tile.tabIndex = 0;
             });
             if (!reduceMotion && Math.abs(distance) > 0.08) frameId = requestAnimationFrame(render);
             else frameId = 0;

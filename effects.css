@@ -1,47 +1,6 @@
 /* Effects ported from 21st.dev components — see effects.js for sources.
    All interactive feedback stays under the 400ms Doherty threshold. */
 
-/* Hero + Particle Portrait */
-.hero-inner {
-    width: 100%;
-    max-width: 1120px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 28px;
-}
-
-.particle-portrait {
-    position: relative;
-    width: min(100%, 420px);
-    height: 240px;
-    touch-action: pan-y;
-}
-
-.particle-portrait canvas { display: block; width: 100%; height: 100%; }
-
-.portrait-hint {
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: -6px;
-    text-align: center;
-    font-family: var(--font-mono);
-    font-size: 0.7rem;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--muted-foreground);
-}
-
-@media (min-width: 960px) {
-    .hero { text-align: left; }
-    .hero-inner { flex-direction: row; justify-content: space-between; gap: 48px; }
-    .hero-content { flex: 1 1 0; }
-    .hero .lede { margin-left: 0; }
-    .hero-buttons { justify-content: flex-start; }
-    .particle-portrait { flex: 0 0 420px; height: 380px; }
-}
-
 /* Skeleton Handoff */
 .cert-frame[data-skeleton] { position: relative; }
 
@@ -288,10 +247,10 @@
 .spiral-stage {
     position: relative;
     max-width: 1120px;
-    height: 560px;
+    height: 500px;
     margin: 0 auto;
     perspective: 1250px;
-    overflow: visible;
+    overflow: clip;
 }
 
 .spiral {
@@ -305,7 +264,7 @@
     top: 50%;
     left: 50%;
     width: clamp(168px, 18vw, 224px);
-    height: 118px;
+    min-height: 118px;
     padding: 14px 16px;
     display: flex;
     flex-direction: column;
@@ -319,7 +278,7 @@
     transform-style: preserve-3d;
     backface-visibility: hidden;
     will-change: transform, opacity;
-    transition: border-color 0.24s var(--ease-out), background 0.24s var(--ease-out), opacity 0.24s linear;
+    transition: border-color 0.24s var(--ease-out), background-color 0.24s var(--ease-out), opacity 0.24s linear, box-shadow 0.24s var(--ease-out);
 }
 
 .spiral-tile.is-front { border-color: color-mix(in oklch, var(--primary) 55%, var(--border)); }
@@ -339,8 +298,8 @@
 
 @media (max-width: 520px) {
     .spiral-section { padding-inline: 12px; }
-    .spiral-stage { height: 460px; perspective: 900px; }
-    .spiral-tile { width: 156px; height: 96px; padding: 11px 12px; }
+    .spiral-stage { height: 380px; perspective: 760px; }
+    .spiral-tile { width: min(156px, 46vw); min-height: 96px; padding: 11px 12px; }
     .spiral-title { font-size: 0.95rem; }
 }
 
