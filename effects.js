@@ -327,7 +327,9 @@
             return tile;
         });
 
-        const stepAngle = 30;
+        // WorksWheel geometry: evenly spaced cards on a vertical drum. With
+        // 18 projects, 40 degrees per card gives each card its own position.
+        const stepAngle = 40;
         let radius = 240;
         let verticalRadius = 150;
         let rotation = 0;
@@ -344,7 +346,7 @@
             const rect = stage.getBoundingClientRect();
             const travel = Math.max(1, window.innerHeight + rect.height);
             const progress = Math.max(0, Math.min(1, (window.innerHeight - rect.top) / travel));
-            targetRotation = progress * 360;
+            targetRotation = progress * stepAngle * tiles.length;
         };
 
         const render = () => {
@@ -355,7 +357,7 @@
                 const radians = angle * Math.PI / 180;
                 const facing = Math.cos(radians);
                 const depth = (facing + 1) / 2;
-                const y = Math.sin(radians * 0.5) * verticalRadius;
+                const y = Math.sin(radians) * verticalRadius;
                 tile.style.transform = `translate(-50%, -50%) translateY(${y}px) rotateY(${angle}deg) translateZ(${radius}px) scale(${0.82 + depth * 0.18})`;
                 tile.style.opacity = (0.58 + depth * 0.42).toFixed(3);
                 tile.style.zIndex = String(Math.round(depth * 1000));
